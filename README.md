@@ -8,3 +8,6 @@
 ## 字段
 grid_power_w 或 pv_power_w（后者在应用配置明确反转），import_energy_kwh、export_energy_kwh（分别为物理电表正/负有功电量；缺失值不补零）；observed_at 采样时间。真实零有效；错 meter、无缩放因子、5分钟过旧或未来时间、缺功率/错误响应均拒绝。PV 方向需现场确认，不推导发电总量。
 go build . 或 docker build -t discovergy-cloud:local .，通过 ThingsPanel 官方 Agent 目录安装；使用表单、发现、绑定、采集、重连与解绑。服务端是只读，控制拒绝。无真实账号/硬件验收；官方 v1.4.10 Linux CI 仅合成 TLS fixtures，独立生成 CA 只加入实验室镜像，生产镜像不含测试信任根、凭据。
+
+## 1.0.1 stock installer compatibility test-only candidate
+Exact licensed baseline ffeb4f18d57ee48195718ff8f1e2f74b80d2350b; no production Go source changes. Required operator-approved INEXOGY_ALLOWED_CIDRS without defaults; /0 rejected; image UID:GID 65534:65534. Only unique test-only candidate tag. No approved main/tag, marketplace submission or production signing changed. Exact public OCI activation/health separate from fixture-CA derivative synthetic data path; strict TLS unchanged, /app identical, derivative never pushed, no live API.

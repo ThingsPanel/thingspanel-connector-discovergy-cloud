@@ -1,0 +1,47 @@
+{
+  "id": "discovergy-cloud",
+  "version": "1.0.1",
+  "kind": "service",
+  "description": "Candidate example; not signed or released.",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=discovergy-cloud",
+    "CONNECTOR_INSTANCE_ID=discovergy-cloud-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883",
+    "SERVICE_SYNC_INTERVAL=5s"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "discovergy-cloud",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "discovergy-cloud",
+      "service_type": 2,
+      "description": "Read-only inexogy cloud meter",
+      "config": {
+        "sub_topic_prefix": "plugin/discovergy-cloud/",
+        "http_address": "{alias}:{http_port}"
+      }
+    },
+    "network_alias": "discovergy-cloud"
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  },
+  "env_user": {
+    "INEXOGY_ALLOWED_CIDRS": {
+      "required": true,
+      "secret": false,
+      "description": "Operator-approved exact device/API CIDRs, comma separated; /0 forbidden; no management/metadata networks. Explicit value required.",
+      "pattern": "[0-9A-Fa-f:.]+/(?:[1-9]|[1-9][0-9]|1[01][0-9]|12[0-8])(?: *, *[0-9A-Fa-f:.]+/(?:[1-9]|[1-9][0-9]|1[01][0-9]|12[0-8]))*"
+    }
+  }
+}
