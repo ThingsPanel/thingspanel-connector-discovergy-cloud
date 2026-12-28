@@ -1,0 +1,1 @@
+Independent factual protocol implementation based on official inexogy public OAuth2 documentation, official OpenAPI and OBIS mapping, and pinned EVCC MIT meter mapping. No upstream driver linked or copied. SDK v1.1.0 fa39f24 license and scope separately preserved. All original dependency notices preserved. First-party free Apache-2.0 scope in repository root.

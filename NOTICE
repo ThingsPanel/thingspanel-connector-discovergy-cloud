@@ -1,0 +1,9 @@
+ThingsPanel Discovergy / inexogy cloud connector
+Copyright 2026 ThingsPanel contributors.
+
+Apache-2.0 first-party scope as described in LICENSE_SCOPE.md.
+Service lifecycle and isolated platform CI adapted from ThingsPanel-owned
+Connector Kit and P014/P013/P021 connectors.
+Third-party dependency and upstream MIT factual reference notices preserved
+under licenses/. Actual Go build toolchain LICENSE and PATENTS copied into
+the runtime image.
